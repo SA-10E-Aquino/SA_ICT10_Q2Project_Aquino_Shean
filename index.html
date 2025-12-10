@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OBMC - Home</title>
+    <!-- Standard favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon-64x64.png">
+    <link rel="icon" type="image/png" sizes="128x128" href="favicon-128x128.png">
+
+    <!-- High-resolution favicon for Retina & Mobile -->
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="android-chrome-512x512.png">
+
+    <link rel="manifest" href="site.webmanifest">
+
+    <!-- Font Awesome for social media icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <style>
+        :root {
+            --primary: #044885;
+            --accent-pink: #fc4885;
+            --purple: #9e5587;
+            --green: #16a074;
+            --gold: #fddb60;
+            --bg: #e6f4f2;
+            --sky: #55c8f1;
+            --slate: #47667a;
+            --deep-purple: #9d5486;
+        }
+        body {
+            background-color: var(--bg);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #1b2530;
+        }
+
+        /* ========== COMBINED HEADER + NAVBAR ========== */
+        header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #083980;
+    width: 100vw;
+    height: 120px;
+    position: relative;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+        header .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex: 0 0 auto;
+        }
+
+
+        header a.logo-link,
+header > a {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+        header img {
+    height: 120px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+      header h1 {
+    color: #ffffff;
+    font-family: "Gill Sans", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+        /* ========== NAVBAR IN HEADER ========== */
+       header .navbar {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none !important;
+    padding: 0 !important;
+    margin-left: 0;
+}
+
+        header .navbar-toggler {
+            border-color: rgba(255,255,255,0.3);
+            padding: 0.25rem 0.5rem;
+        }
+
+        header .navbar-toggler:focus {
+            box-shadow: 0 0 0 0.25rem rgba(255,255,255,0.25);
+        }
+
+        header .navbar-collapse {
+            background-color: #083980;
+            margin-top: 10px;
+            border-radius: 4px;
+        }
+
+        header .nav-link {
+            color: #ffffff !important;
+            font-weight: 700;
+            padding: 0.5rem 1rem !important;
+            font-size: 0.95rem;
+        }
+
+        header .nav-link:hover {
+            color: var(--gold) !important;
+        }
+
+        header .nav-link.active {
+            color: var(--accent-pink) !important;
+            border-bottom: 2px solid var(--accent-pink);
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero-section {
+            background: linear-gradient(rgba(4,72,133,0.65), rgba(4,72,133,0.65)),
+                        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            bottom: 0;
+            width: 100vw
+        }
+
+        #about img {
+           width: 100%;
+           max-width: 460px;     /* cap visual width on wide screens */
+           height: auto;
+           max-height: 320px;    /* prevent very tall images */
+           object-fit: cover;
+           display: block;
+           margin: 0 auto;
+           border-radius: 8px;
+     }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.45);
+        }
+        .hero-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+        .btn-hero {
+            background: linear-gradient(90deg, var(--gold), var(--accent-pink));
+            color: var(--primary);
+            font-weight: 700;
+            padding: 10px 30px;
+            border-radius: 30px;
+            border: none;
+            font-size: 1.05rem;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+        }
+        .btn-hero:hover {
+            filter: brightness(0.95);
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* ========== SECTION STYLES ========== */
+        .section-title {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 800;
+            position: relative;
+        }
+        .section-title:after {
+            content: "";
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-pink), var(--gold));
+            margin: 15px auto;
+            border-radius: 3px;
+        }
+        .card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(71,102,122,0.08);
+            margin-bottom: 30px;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 28px rgba(71,102,122,0.12);
+        }
+        .card-img-top {
+          width: 100%;
+    height: 590px;          /* fixed display area so cards align */
+    object-fit: contain;    /* show the whole image without cropping */
+    object-position: center;
+    display: block;
+    background-color: #ffffff; /* prevents transparent gaps around contained images */
+    border-radius: 8px 8px 0 0;
+        }
+        .card-title {
+            color: var(--slate);
+            font-weight: 700;
+        }
+        .card-text {
+            color: #475861;
+        }
+        .btn-card {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 700;
+            border: none;
+        }
+        .btn-card:hover {
+            background-color: var(--slate);
+            color: white;
+        }
+
+        /* ========== FOOTER STYLES ========== */
+        .footer {
+            font-family: "Gill Sans", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            margin-top: auto;
+            text-align: center;
+            color: #ffffff;
+            background-color: #083980;
+            padding: 20px 0;
+            width: 100vw;
+            position: relative;
+            bottom: 0;
+        }
+
+        .footer-title {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .footer a {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .footer a:visited {
+            color: #ffffff;
+        }
+
+        .footer a:hover,
+        .footer a:active,
+        .footer a:focus {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .footer-link {
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .footer-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 992px) {
+            header {
+                flex-wrap: wrap;
+                min-height: auto;
+            }
+
+            header .logo-section {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            header h1 {
+                font-size: 1.3rem;
+            }
+
+            header img {
+                height: 64px;
+            }
+
+            header .navbar {
+                width: 100%;
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+
+            header h1 {
+                font-size: 1.1rem;
+            }
+
+            header img {
+                height: 56px;
+            }
+
+            .hero-title { font-size: 2rem; }
+            .hero-section { padding: 60px 0; }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding-left: 8px;
+                padding-right: 8px;
+            }
+
+            header h1 {
+                font-size: 0.9rem;
+            }
+
+            header img {
+                height: 48px;
+            }
+
+            .hero-title { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Combined Header + Navigation -->
+   <header>
+    <a href="index.html" class="logo-link">
+        <img src="OBMC Logo.jpg" alt="OBMC Logo">
+    </a>
+
+    <h1>Operation Brotherhood Montessori Center</h1>
+
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link active" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="grade_calculator.html">Grade Calculator</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="clubs.html">Clubs</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">Welcome to O.B. Montessori Center!</h1>
+            <p class="hero-subtitle">At Operation Brotherhood Montessori Center, each child is nurtured in the holistic method of Dr. Maria Montessori. </p>
+            <a class="btn btn-hero" href="https://obmontessori.edu.ph/advancing-the-montessori-way" target="_blank">Learn More</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="container" id="about">
+    <h2 class="section-title">About Our School</h2>
+    <div class="row">
+        <div class="col-md-6">
+            <p>We are a progressive pre-k to 12 co-educational school, offering a viable alternative to international schools. At OBMC, we blend tradition and innovation to prepare a child for life. </p>
+            <p>Our mission is to transform our students into self-developing and productive individuals who can succeed, direct, and influence the future of an ever-changing world. </p>
+            <p>Explore and discover the vibrant community that makes OBMC a unique place for a child to grow and develop. </p>
+            <a href="https://obmontessori.edu.ph/history-and-founders" class="btn btn-card" target="_blank">Read More</a>
+        </div>
+        <div class="col-md-6">
+            <img src="OBMC About.jpg">
+        </div>
+    </div>
+</section>
+
+    <!-- Programs Section -->
+    <section class="container mt-5">
+        <h2 class="section-title">Our Programs</h2>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="Glee Club.png" class="card-img-top" alt="Glee Club">
+                    <div class="card-body">
+                        <h5 class="card-title">Glee Club</h5>
+                        <p class="card-text">Vocal music and performances.</p>
+                        <a href="clubs.html" class="btn btn-card">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="Cadet Officer Candidate Course.png" card-img-top" alt="Cadet Officer Candidate Course">
+                    <div class="card-body">
+                        <h5 class="card-title">Cadet Officer Candidate Course (COCC)</h5>
+                        <p class="card-text">Military leadership training.</p>
+                        <a href="clubs.html" class="btn btn-card">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="Math Guild.jpg" class="card-img-top" alt="Math Guild">
+                    <div class="card-body">
+                        <h5 class="card-title">Math Guild</h5>
+                        <p class="card-text">Problem-solving, competitions, and math enrichment.</p>
+                        <a href="clubs.html" class="btn btn-card">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h3 class="footer-title">OBMC</h3>
+                    <p><b>Address:</b> 3 Eisenhower St., Bgy. Greenhills,<br>San Juan City, Metro Manila, Philippines<br><b>Phone:</b> +63 2 8722 9720 to 26<br><b>Email:</b> info@obmontessori.edu.ph</p>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="list-unstyled">
+                        <li><a href="https://storage.googleapis.com/oa_disk001/obstaana/66/documents/1759818558-2627.pdf" class="footer-link" target="_blank">OBMC Parent & Student Handbook October 2025 Edition</a></li>
+                        <li><a href="https://obmontessori.edu.ph/greenhills-admissions" class="footer-link" target="_blank">OBMC Admissions</a></li>
+                        <li><a href="https://obmontessori.orangeapps.ph/landing/obmontessori/" class="footer-link" target="_blank">OBMC Portal</a></li>
+                        <li><a href="https://obmontessoristaana.orangeapps.ph/oa_school/calendar" class="footer-link" target="_blank">OBMC Calendar</a></li>
+                        <li><a href="https://obmstaanasis.orangeapps.ph/ob/login" class="footer-link" target="_blank">OBMC SIS (School Information System)</a></li>
+                        <li><a href="https://obmontessoristaana.orangeapps.ph/oa_school/" class="footer-link" target="_blank">OBMC DP (Digital Platform)</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="footer-title">Connect With Us</h3>
+                    <ul class="list-unstyled">
+                        <li><a href="https://www.facebook.com/obmcofficial/" class="footer-link" target="_blank"><i class="fab fa-facebook"></i>Facebook</a></li>
+                        <li><a href="https://www.instagram.com/obmontessoriofficial/?igsh=MXM5YWI5bzAzcHE3aw%3D%3D#" class="footer-link" target="_blank"><i class="fab fa-instagram"></i>Instagram</a></li>
+                        <li><a href="https://www.youtube.com/channel/UCqfx_-uvSz9wJvyQj6KvGFQ" class="footer-link" target="_blank"><i class="fab fa-youtube"></i>Youtube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <p>&copy; 2025 OBMC. All rights reserved.</p>
+                <p>&copy; 2025 Shean Aquino</p>
+            </div>
+        </div>
+    </footer>
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

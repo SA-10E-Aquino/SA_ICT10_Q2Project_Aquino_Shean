@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Standard favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon-64x64.png">
+    <link rel="icon" type="image/png" sizes="128x128" href="favicon-128x128.png">
+
+    <!-- High-resolution favicon for Retina & Mobile -->
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="android-chrome-512x512.png">
+
+    <link rel="manifest" href="site.webmanifest">
+
+  <!-- Font Awesome for social media icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+   <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <!-- PyScript core -->
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+
+<title>OBMC Score Analyzer</title>
+
+<style>
+   :root {
+            --primary: #044885;
+            --accent-pink: #fc4885;
+            --purple: #9e5587;
+            --green: #16a074;
+            --gold: #fddb60;
+            --bg: #e6f4f2;
+            --sky: #55c8f1;
+            --slate: #47667a;
+            --deep-purple: #9d5486;
+        }
+html, body {
+      height: 100%;
+      margin: 0;
+    }
+    body {
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ========== COMBINED HEADER + NAVBAR ========== */
+        header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #083980;
+    width: 100%;
+    height: 120px;
+    position: relative;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+        header .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex: 0 0 auto;
+        }
+
+
+        header a.logo-link,
+header > a {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+        header img {
+    height: 78px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+      header h1 {
+    color: #ffffff;
+    font-family: "Gill Sans", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+        /* ========== NAVBAR IN HEADER ========== */
+       header .navbar {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none !important;
+    padding: 0 !important;
+    margin-left: 0;
+}
+
+        header .navbar-toggler {
+            border-color: rgba(255,255,255,0.3);
+            padding: 0.25rem 0.5rem;
+        }
+
+        header .navbar-toggler:focus {
+            box-shadow: 0 0 0 0.25rem rgba(255,255,255,0.25);
+        }
+
+        header .navbar-collapse {
+            background-color: #083980;
+            margin-top: 10px;
+            border-radius: 4px;
+        }
+
+        header .nav-link {
+            color: #ffffff !important;
+            font-weight: 700;
+            padding: 0.5rem 1rem !important;
+            font-size: 0.95rem;
+        }
+
+        header .nav-link:hover {
+            color: var(--gold) !important;
+        }
+
+        header .nav-link.active {
+            color: var(--accent-pink) !important;
+            border-bottom: 2px solid var(--accent-pink);
+        }
+
+    .container {
+      margin-top: 80px;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    .subject-card {
+      margin-bottom: 20px;
+    }
+    .subject-card img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      border-radius: 0px;
+      object-position: center;
+    }
+    .subject-card input {
+      margin-top: 10px;
+    }
+    #result {
+      margin-top: 30px;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+    footer {
+      font-family: Gill Sans;
+      margin-top: auto;
+      text-align: center;
+      color: #ffffff;
+      background-color: #083980;
+      padding: 0 20px;
+      width: 100%;
+      position: relative;
+      bottom: 0;
+    }
+    footer a {
+        color: #ffffff;
+        text-decoration: underline;
+        }
+
+      footer a:visited {
+        color: #ffffff;
+       }
+
+       footer a:hover
+       footer a:active
+       footer a:focus {
+        color: #ffffff;
+        text-decoration: underline;
+       }
+</style>
+</head>
+<body>
+
+  <header>
+        <a href="index.html" class="logo-link">
+            <img src="OBMC Logo.jpg" alt="OBMC Logo">
+        </a>
+
+        <h1>OBMC Score Analyzer</h1>
+
+        <nav class="navbar navbar-expand-lg navbar-dark">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="grade_calculator.html">Grade Calculator</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="clubs.html">Clubs</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+  </header>
+  
+  <div class="container mt-4">
+    <p>Enter your grades for all 11 subjects (0–100). Then click <strong>'Get Rating'</strong> to calculate your average and see your overall performance.</p>
+      <button class="btn btn-outline-primary btn-sm mt-2" type="button" data-bs-toggle="collapse" data-bs-target="#gradingTable" aria-expanded="false" aria-controls="gradingTable">
+        Show Grading Criteria
+      </button>
+      <div class="collapse mt-3" id="gradingTable">
+        <h5 style="color: #083980; font-family: 'Gill Sans';"> <strong> Grading Criteria</strong></h5>
+        <div class="table-responsive">
+          <table class="table table-bordered text-center align-middle" style="background-color: #ffffff; font-family: 'Gill Sans';">
+            <thead style="background-color: #083980; color: #ffffff;">
+              <tr>
+                <th>Numerical Grade</th>
+                <th>Non-Numerical Rating</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>94 – 100</td><td>Excellent</td></tr>
+              <tr><td>87 – 93.99</td><td>Above Satisfactory</td></tr>
+              <tr><td>80 – 86.99</td><td>Satisfactory</td></tr>
+              <tr><td>75 – 79.99</td><td>Needs Improvement</td></tr>
+              <tr><td>70 – 74.99</td><td>Poor</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+      <div class="row g-3 mb-3">
+    <div class="col-md-6">
+      <div class="input-group">
+        <span class="input-group-text">First Name</span>
+        <input type="text" class="form-control" id="first_name" placeholder="First name">
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="input-group">
+        <span class="input-group-text">Last Name</span>
+        <input type="text" class="form-control" id="last_name" placeholder="Last name">
+      </div>
+    </div>
+  </div>
+
+    <form id="gradeForm" class="mt-4">
+      <div class="row g-4">
+        <!-- Filipino -->
+        <div class="col-12 col-md-4">
+          <div class="card subject-card">
+            <img src="Filipino.jpg" class="card-img-top" alt="Filipino">
+            <div class="card-body">
+              <h5 class="card-title">Filipino</h5>
+              <input type="number" class="form-control" id="filipino" placeholder="Enter grade" min="0" max="100" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- English -->
+        <div class="col-12 col-md-4">
+          <div class="card subject-card">
+            <img src="English.png" class="card-img-top" alt="English">
+            <div class="card-body">
+              <h5 class="card-title">English</h5>
+              <input type="number" class="form-control" id="english" placeholder="Enter grade" min="0" max="100" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mathematics -->
+        <div class="col-12 col-md-4">
+          <div class="card subject-card">
+            <img src="Math.png" class="card-img-top" alt="Mathematics">
+            <div class="card-body">
+              <h5 class="card-title">Mathematics</h5>
+              <input type="number" class="form-control" id="math" placeholder="Enter grade" min="0" max="100" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Science -->
+        <div class="col-12 col-md-4">
+          <div class="card subject-card">
+            <img src="Science.png" class="card-img-top" alt="Science">
+            <div class="card-body">
+              <h5 class="card-title">Science</h5>
+              <input type="number" class="form-control" id="science" placeholder="Enter grade" min="0" max="100" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Studies -->
+        <div class="col-12 col-md-4">
+          <div class="card subject-card">
+            <img src="Social Studies.jpg" class="card-img-top" alt="Social Studies">
+            <div class="card-body">
+              <h5 class="card-title">Social Studies</h5>
+              <input type="number" class="form-control" id="socialstudies" placeholder="Enter grade" min="0" max="100" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Values Education -->
+        <div class="col-12 col-md-4">
+          <div class="card subject-card">
+            <img src="VE.png" class="card-img-top" alt="Values Education">
+            <div class="card-body">
+              <h5 class="card-title">Values Education</h5>
+              <input type="number" class="form-control" id="valueseducation" placeholder="Enter grade" min="0" max="100" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Music and Arts -->
+        <div class="col-12 col-md-4">
+          <div class="card subject-card">
+            <img src="M&A.png" class="card-img-top" alt="Music and Arts">
+            <div class="card-body">
+              <h5 class="card-title">Music and Arts</h5>
+              <input type="number" class="form-control" id="musicarts" placeholder="Enter grade" min="0" max="100" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Physical Education & Health -->
+        <div class="col-12 col-md-4">
+          <div class="card subject-card">
+            <img src="PEH.png" class="card-img-top" alt="PE & Health">
+            <div class="card-body">
+              <h5 class="card-title">Physical Education & Health</h5>
+              <input type="number" class="form-control" id="pehealth" placeholder="Enter grade" min="0" max="100" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Technology & Livelihood Education -->
+        <div class="col-12 col-md-4">
+          <div class="card subject-card">
+            <img src="TLE.png" class="card-img-top" alt="TLE">
+            <div class="card-body">
+              <h5 class="card-title">Technology & Livelihood Education</h5>
+              <input type="number" class="form-control" id="tle" placeholder="Enter grade" min="0" max="100" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- ICT -->
+        <div class="col-12 col-md-6">
+          <div class="card subject-card">
+            <img src="ICT.png" class="card-img-top" alt="ICT">
+            <div class="card-body">
+              <h5 class="card-title">Information & Communications Technology</h5>
+              <input type="number" class="form-control" id="ict" placeholder="Enter grade" min="0" max="100" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leadership Training / Law on Persons -->
+        <div class="col-12 col-md-6">
+          <div class="card subject-card">
+            <img src="LT and LOP.png" class="card-img-top" alt="Leadership Training">
+            <div class="card-body">
+              <h5 class="card-title">Leadership Training / Law on Persons</h5>
+              <input type="number" class="form-control" id="ltlop" placeholder="Enter grade" min="0" max="100" required>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-4">
+        <button type="button" class="btn btn-success btn-lg">Get Rating</button>
+      </div>
+
+    <div id="result" class="text-center mt-4"></div>
+  </div>
+
+  <footer>
+    <p>Note: Grading Criteria and Equivalents is based on Operation Brotherhood Montessori Center (OBMC) Grading System and Grading Criteria.</p>
+
+     <div class="row">
+                <div class="col-md-4">
+                    <h3 class="footer-title">OBMC</h3>
+                    <p><b>Address:</b> 3 Eisenhower St., Bgy. Greenhills,<br>San Juan City, Metro Manila, Philippines<br><b>Phone:</b> +63 2 8722 9720 to 26<br><b>Email:</b> info@obmontessori.edu.ph</p>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="list-unstyled">
+                        <li><a href="https://storage.googleapis.com/oa_disk001/obstaana/66/documents/1759818558-2627.pdf" class="footer-link" target="_blank">OBMC Parent & Student Handbook October 2025 Edition</a></li>
+                        <li><a href="https://obmontessori.edu.ph/greenhills-admissions" class="footer-link" target="_blank">OBMC Admissions</a></li>
+                        <li><a href="https://obmontessori.orangeapps.ph/landing/obmontessori/" class="footer-link" target="_blank">OBMC Portal</a></li>
+                        <li><a href="https://obmontessoristaana.orangeapps.ph/oa_school/calendar" class="footer-link" target="_blank">OBMC Calendar</a></li>
+                        <li><a href="https://obmstaanasis.orangeapps.ph/ob/login" class="footer-link" target="_blank">OBMC SIS (School Information System)</a></li>
+                        <li><a href="https://obmontessoristaana.orangeapps.ph/oa_school/" class="footer-link" target="_blank">OBMC DP (Digital Platform)</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="footer-title">Connect With Us</h3>
+                    <ul class="list-unstyled">
+                        <li><a href="https://www.facebook.com/obmcofficial/" class="footer-link" target="_blank"><i class="fab fa-facebook"></i>Facebook</a></li>
+                        <li><a href="https://www.instagram.com/obmontessoriofficial/?igsh=MXM5YWI5bzAzcHE3aw%3D%3D#" class="footer-link" target="_blank"><i class="fab fa-instagram"></i>Instagram</a></li>
+                        <li><a href="https://www.youtube.com/channel/UCqfx_-uvSz9wJvyQj6KvGFQ" class="footer-link" target="_blank"><i class="fab fa-youtube"></i>Youtube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <p>&copy; 2025 OBMC. All rights reserved.</p>
+                <p>&copy; 2025 Shean Aquino</p>
+            </div>
+        </div>
+
+</footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <py-script src="main2.py"></py-script>
+</body>
+</html>

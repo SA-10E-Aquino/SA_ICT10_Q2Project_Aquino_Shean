@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OBMC School Clubs Information</title>
+
+    <!-- Standard favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon-64x64.png">
+    <link rel="icon" type="image/png" sizes="128x128" href="favicon-128x128.png">
+
+    <!-- High-resolution favicon for Retina & Mobile -->
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="android-chrome-512x512.png">
+
+    <link rel="manifest" href="site.webmanifest">
+
+    <!-- Font Awesome for social media icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    
+    <!-- PyScript core -->
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+
+    <style>
+         :root {
+            --primary: #044885;
+            --accent-pink: #fc4885;
+            --purple: #9e5587;
+            --green: #16a074;
+            --gold: #fddb60;
+            --bg: #e6f4f2;
+            --sky: #55c8f1;
+            --slate: #47667a;
+            --deep-purple: #9d5486;
+        }
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+      /* ========== COMBINED HEADER + NAVBAR ========== */
+        header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #083980;
+    width: 100vw;
+    height: 120px;
+    position: absolute;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+        header .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex: 0 0 auto;
+        }
+
+
+        header a.logo-link,
+header > a {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+        header img {
+    height: 120px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+      header h1 {
+    color: #ffffff;
+    font-family: "Gill Sans", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+        /* ========== NAVBAR IN HEADER ========== */
+       header .navbar {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none !important;
+    padding: 0 !important;
+    margin-left: 0;
+}
+
+        header .navbar-toggler {
+            border-color: rgba(255,255,255,0.3);
+            padding: 0.25rem 0.5rem;
+        }
+
+        header .navbar-toggler:focus {
+            box-shadow: 0 0 0 0.25rem rgba(255,255,255,0.25);
+        }
+
+        header .navbar-collapse {
+            background-color: #083980;
+            margin-top: 10px;
+            border-radius: 4px;
+        }
+
+        header .nav-link {
+            color: #ffffff !important;
+            font-weight: 700;
+            padding: 0.5rem 1rem !important;
+            font-size: 0.95rem;
+        }
+
+        header .nav-link:hover {
+            color: var(--gold) !important;
+        }
+
+        header .nav-link.active {
+            color: var(--accent-pink) !important;
+            border-bottom: 2px solid var(--accent-pink);
+        }
+
+
+       .subtitle {
+            text-align: center;
+            color: #083980;
+            font-size: 30px;
+            font-family: Gill Sans;
+            margin: 20px 0;
+            padding: 0;
+        }
+
+
+        h1 {
+            margin: 0;
+            color: #ffffff;
+            font-family: Gill Sans;
+            padding: 20px;
+            text-align: center;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .page-center {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        select {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #083980;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        #club-info {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+
+        .media {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .media img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            display: none;
+            border-radius: 8px;
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 14px;
+            margin-right: 8px;
+            color: white;
+        }
+
+        .pill.primary { background-color: #083980; }
+        .pill.accent { background-color: #2196f3; }
+
+        .info-body {
+            margin-top: 20px;
+        }
+
+      footer {
+        font-family: Gill Sans;
+        margin-top: auto;
+        text-align: center;
+        color: #ffffff;
+        background-color: #083980;
+        padding: 20px 0;
+        width: 100vw;
+        position: relative;
+        bottom: 0;
+        }
+
+      footer a {
+        color: #ffffff;
+        text-decoration: underline;
+        }
+
+      footer a:visited {
+        color: #ffffff;
+       }
+
+       footer a:hover
+       footer a:active
+       footer a:focus {
+        color: #ffffff;
+        text-decoration: underline;
+       }
+
+       .social-icons {
+         margin: 15px 0;
+         display: flex;
+         justify-content: center;
+         gap: 20px;
+        }
+
+        .social-icons a {
+         color: #ffffff;
+         font-size: 24px;
+         text-decoration: none;
+         transition: opacity 0.3s;
+        }
+
+        .social-icons a:hover {
+         opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html">
+            <img src="OBMC Logo.jpg" alt="OBMC Logo">
+        </a>
+        <h1>OBMC — School Clubs Information</h1>
+         <nav class="navbar navbar-expand-lg navbar-dark">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="grade_calculator.html">Grade Calculator</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="clubs.html">Clubs</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    </header>
+
+        <p class="subtitle">Select a club to view details and images.</p>
+
+    <div class="page-center">
+        <div class="controls">
+            <select id="club-select" aria-label="Select a club">
+                <option value="">-- Select a club --</option>
+                <option value="comm-arts">Communication Arts Club</option>
+                <option value="math">Math Guild</option>
+                <option value="science">Science Club</option>
+                <option value="social">Social Sciences Club</option>
+                <option value="glee">Glee Club</option>
+                <option value="dance">Dance Club</option>
+                <option value="cocc">Cadet Officer Candidate Course (COCC)</option>
+            </select>
+            <button id="show-info">Show Club Information</button>
+        </div>
+
+        <div id="club-info" aria-live="polite">
+            <div class="media">
+                <img data-club="comm-arts" src="Communication Arts Club.png" alt="Communication Arts Club">
+                <img data-club="math" src="Math Guild.jpg" alt="Math Guild">
+                <img data-club="science" src="Science Club.png" alt="Science Club">
+                <img data-club="social" src="Social Sciences Club.jpg" alt="Social Sciences Club">
+                <img data-club="glee" src="Glee Club.png" alt="Glee Club">
+                <img data-club="dance" src="Dance Club.jpg" alt="Dance Club">
+                <img data-club="cocc" src="Cadet Officer Candidate Course.png" alt="Cadet Officer Candidate Course">
+            </div>
+            <div class="info-body">
+                <h2 id="club-title">No club selected</h2>
+                <div>
+                    <span class="pill primary">OBMC</span>
+                    <span class="pill accent" id="club-tag">School Club</span>
+                </div>
+                <p id="club-desc">Choose a club from the dropdown, then click "Show Club Information" to see details.</p>
+                <p id="club-extra" style="font-size:0.9rem;color:#64748b"></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+    <div class="page-center">
+        <p>OBMC School Clubs provide students with opportunities to develop skills, build friendships, and explore their interests in a supportive community environment.</p>
+        <p>Clubs meet regularly throughout the school year and welcome all students to participate and grow together.</p>
+        <div class="row">
+                <div class="col-md-4">
+                    <h3 class="footer-title">OBMC</h3>
+                    <p><b>Address:</b> 3 Eisenhower St., Bgy. Greenhills,<br>San Juan City, Metro Manila, Philippines<br><b>Phone:</b> +63 2 8722 9720 to 26<br><b>Email:</b> info@obmontessori.edu.ph</p>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="list-unstyled">
+                        <li><a href="https://storage.googleapis.com/oa_disk001/obstaana/66/documents/1759818558-2627.pdf" class="footer-link" target="_blank">OBMC Parent & Student Handbook October 2025 Edition</a></li>
+                        <li><a href="https://obmontessori.edu.ph/greenhills-admissions" class="footer-link" target="_blank">OBMC Admissions</a></li>
+                        <li><a href="https://obmontessori.orangeapps.ph/landing/obmontessori/" class="footer-link" target="_blank">OBMC Portal</a></li>
+                        <li><a href="https://obmontessoristaana.orangeapps.ph/oa_school/calendar" class="footer-link" target="_blank">OBMC Calendar</a></li>
+                        <li><a href="https://obmstaanasis.orangeapps.ph/ob/login" class="footer-link" target="_blank">OBMC SIS (School Information System)</a></li>
+                        <li><a href="https://obmontessoristaana.orangeapps.ph/oa_school/" class="footer-link" target="_blank">OBMC DP (Digital Platform)</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="footer-title">Connect With Us</h3>
+                    <ul class="list-unstyled">
+                        <li><a href="https://www.facebook.com/obmcofficial/" class="footer-link" target="_blank"><i class="fab fa-facebook"></i>Facebook</a></li>
+                        <li><a href="https://www.instagram.com/obmontessoriofficial/?igsh=MXM5YWI5bzAzcHE3aw%3D%3D#" class="footer-link" target="_blank"><i class="fab fa-instagram"></i>Instagram</a></li>
+                        <li><a href="https://www.youtube.com/channel/UCqfx_-uvSz9wJvyQj6KvGFQ" class="footer-link" target="_blank"><i class="fab fa-youtube"></i>Youtube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <p>&copy; 2025 OBMC. All rights reserved.</p>
+                <p>&copy; 2025 Shean Aquino</p>
+            </div>
+        </div>
+</footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script type="py" src="main.py"></script>
+</body>
+</html>
